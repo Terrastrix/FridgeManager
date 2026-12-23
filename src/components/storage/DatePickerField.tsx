@@ -1,3 +1,6 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
+import { isDarkColor } from '../../theme/palette';
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
@@ -18,6 +21,8 @@ function toDate(iso: string | undefined): Date {
 }
 
 export default function DatePickerField({ value, onChange, label = '賞味期限', testID }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [show, setShow] = useState(false);
 
   function handleChange(_event: DateTimePickerEvent, date?: Date) {
@@ -59,6 +64,11 @@ export default function DatePickerField({ value, onChange, label = '賞味期限
           value={toDate(value)}
           mode="date"
           display={Platform.OS === 'ios' ? 'inline' : 'calendar'}
+          {...(Platform.OS === 'ios' ? {
+            themeVariant: isDarkColor(colors.surface) ? 'dark' as const : 'light' as const,
+            accentColor: colors.accent,
+            textColor: colors.textPrimary,
+          } : {})}
           onChange={handleChange}
           minimumDate={new Date(2000, 0, 1)}
         />
@@ -67,25 +77,25 @@ export default function DatePickerField({ value, onChange, label = '賞味期限
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   field: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    backgroundColor: '#f6fbf9',
+    backgroundColor: colors.background,
   },
   fieldText: {
     fontSize: 16,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     flex: 1,
   },
   placeholder: {
-    color: '#9ab3ac',
+    color: colors.placeholder,
   },
   calIcon: {
     fontSize: 18,
@@ -99,7 +109,7 @@ const styles = StyleSheet.create({
   },
   clearText: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     textDecorationLine: 'underline',
   },
 });

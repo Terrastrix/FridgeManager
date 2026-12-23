@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React, { useState } from 'react';
 import {
   View,
@@ -29,6 +31,8 @@ export default function ShoppingListView({
   onClearAll,
   onBought,
 }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [input, setInput] = useState('');
   const hasChecked = items.some((item) => item.checked);
   const hasItems = items.length > 0;
@@ -57,7 +61,7 @@ export default function ShoppingListView({
           value={input}
           onChangeText={setInput}
           placeholder="品目を追加"
-          placeholderTextColor="#aaa"
+          placeholderTextColor={colors.placeholder}
           returnKeyType="done"
           onSubmitEditing={handleAdd}
         />
@@ -67,7 +71,7 @@ export default function ShoppingListView({
           onPress={handleAdd}
           disabled={!input.trim()}
         >
-          <Text style={styles.btnAddText}>追加</Text>
+          <Text style={[styles.btnAddText, !input.trim() && styles.disabledText]}>追加</Text>
         </TouchableOpacity>
       </View>
 
@@ -142,7 +146,7 @@ export default function ShoppingListView({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: {
     flex: 1,
   },
@@ -152,21 +156,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 8,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 15,
-    color: '#1a2e2a',
-    backgroundColor: '#f6fbf9',
+    color: colors.textPrimary,
+    backgroundColor: colors.background,
   },
   btnAdd: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 10,
@@ -174,10 +178,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnAddDisabled: {
-    backgroundColor: '#b0d6cf',
+    backgroundColor: colors.disabledSurface,
+  },
+  disabledText: {
+    color: colors.textOnDisabled,
   },
   btnAddText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -193,22 +200,22 @@ const styles = StyleSheet.create({
   btnClear: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: 'rgba(199, 62, 62, 0.45)',
+    borderColor: colors.dangerBorder,
     borderRadius: 10,
     paddingVertical: 8,
     alignItems: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   btnClearDisabled: {
-    borderColor: 'rgba(92, 122, 114, 0.25)',
+    borderColor: colors.mutedBorder,
   },
   btnClearText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   btnClearTextDisabled: {
-    color: '#9ab3ac',
+    color: colors.textMuted,
   },
   listContent: {
     padding: 16,
@@ -217,11 +224,11 @@ const styles = StyleSheet.create({
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
     paddingRight: 4,
   },
   checkArea: {
@@ -236,37 +243,37 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: 'rgba(13, 143, 122, 0.45)',
+    borderColor: colors.borderEmphasis,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkboxChecked: {
-    backgroundColor: '#0d8f7a',
-    borderColor: '#0d8f7a',
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   checkmark: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 13,
     fontWeight: '700',
   },
   itemName: {
     fontSize: 15,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     fontWeight: '600',
     flex: 1,
   },
   itemNameChecked: {
-    color: '#9ab3ac',
+    color: colors.textMuted,
     textDecorationLine: 'line-through',
   },
   boughtBtn: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     borderRadius: 8,
     paddingVertical: 8,
     paddingHorizontal: 12,
   },
   boughtBtnText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -282,7 +289,7 @@ const styles = StyleSheet.create({
   emptyText: {
     textAlign: 'center',
     paddingVertical: 48,
-    color: '#5c7a72',
+    color: colors.textMuted,
     fontSize: 14,
   },
 });

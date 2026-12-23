@@ -1,3 +1,6 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
+import { isDarkColor } from '../../theme/palette';
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
@@ -23,6 +26,8 @@ function toHHmm(date: Date): string {
 }
 
 export default function TimePickerField({ value, onChange, testID }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [show, setShow] = useState(false);
 
   function handleChange(_event: DateTimePickerEvent, date?: Date) {
@@ -47,6 +52,11 @@ export default function TimePickerField({ value, onChange, testID }: Props) {
           value={toDate(value)}
           mode="time"
           display={Platform.OS === 'ios' ? 'spinner' : 'clock'}
+          {...(Platform.OS === 'ios' ? {
+            themeVariant: isDarkColor(colors.surface) ? 'dark' as const : 'light' as const,
+            accentColor: colors.accent,
+            textColor: colors.textPrimary,
+          } : {})}
           onChange={handleChange}
         />
       )}
@@ -54,21 +64,21 @@ export default function TimePickerField({ value, onChange, testID }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   field: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    backgroundColor: '#f6fbf9',
+    backgroundColor: colors.background,
   },
   fieldText: {
     fontSize: 16,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     flex: 1,
   },
   clockIcon: {

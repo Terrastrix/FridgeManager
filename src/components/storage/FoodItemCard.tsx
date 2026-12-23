@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { FoodItem, StockLevel, LOCATION_LABELS } from '../../types/food';
@@ -26,6 +28,7 @@ function FoodItemCard({
   onEdit,
   onToggleView,
 }: Props) {
+  const styles = useThemedStyles(createStyles);
   const dateKind = dateKindFor(item.location);
   const expiryStatus = dateKind === 'expiry' ? getExpiryStatus(item.expiryDate) : 'none';
 
@@ -133,16 +136,16 @@ function FoodItemCard({
 
 export default React.memo(FoodItemCard);
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: {
     flexDirection: 'row',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
     overflow: 'hidden',
-    shadowColor: '#0d2f28',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
@@ -168,7 +171,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: '#c5ebe2',
+    backgroundColor: colors.accentTint,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -178,11 +181,11 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     flex: 1,
   },
   locationBadge: {
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     borderRadius: 6,
     paddingVertical: 3,
     paddingHorizontal: 8,
@@ -190,7 +193,7 @@ const styles = StyleSheet.create({
   locationBadgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   headButtons: {
     flexDirection: 'row',
@@ -202,7 +205,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -214,12 +217,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.35)',
+    borderColor: colors.borderControl,
   },
   toggleLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   expiryRow: {
     flexDirection: 'row',
@@ -230,16 +233,16 @@ const styles = StyleSheet.create({
   },
   expiry: {
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   expiryExpired: {
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   expiryNear: {
-    color: '#b86a00',
+    color: colors.warning,
   },
   expiryValue: {
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     fontWeight: '600',
   },
   expiryBadge: {
@@ -248,15 +251,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   badgeExpired: {
-    backgroundColor: '#fde8e8',
+    backgroundColor: colors.dangerSoft,
   },
   badgeNear: {
-    backgroundColor: '#fff3e0',
+    backgroundColor: colors.warningSoft,
   },
   badgeText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   tags: {
     flexDirection: 'row',
@@ -265,7 +268,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   tag: {
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     borderRadius: 6,
     paddingVertical: 3,
     paddingHorizontal: 8,
@@ -273,11 +276,11 @@ const styles = StyleSheet.create({
   tagText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   deleteBtn: {
     width: 52,
-    backgroundColor: '#fde8e8',
+    backgroundColor: colors.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },

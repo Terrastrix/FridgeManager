@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React from 'react';
 import {
   Modal,
@@ -25,6 +27,7 @@ export default function RecipeDetailModal({
   onAddMissingToShopping,
   onClose,
 }: Props) {
+  const styles = useThemedStyles(createStyles);
   if (!recipe || !match) return null;
 
   return (
@@ -73,7 +76,7 @@ export default function RecipeDetailModal({
               onPress={() => onAddMissingToShopping(recipe)}
               disabled={match.missingCount === 0}
             >
-              <Text style={styles.btnAddMissingText}>
+              <Text style={[styles.btnAddMissingText, match.missingCount === 0 && styles.disabledText]}>
                 {match.missingCount === 0
                   ? '不足している材料はありません'
                   : `不足${match.missingCount}品を買い物リストに追加`}
@@ -90,17 +93,17 @@ export default function RecipeDetailModal({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheetWrap: {
     maxHeight: '85%',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
@@ -111,13 +114,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     marginBottom: 8,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginBottom: 8,
     marginTop: 16,
   },
@@ -127,7 +130,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.1)',
+    borderBottomColor: colors.borderSubtle,
   },
   statusIcon: {
     fontSize: 14,
@@ -137,29 +140,29 @@ const styles = StyleSheet.create({
   },
   ingredientName: {
     fontSize: 15,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     fontWeight: '600',
     flex: 1,
   },
   ingredientQty: {
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   statusLabel: {
     fontSize: 12,
     fontWeight: '600',
   },
   inStock: {
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   missing: {
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   memo: {
     fontSize: 14,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     lineHeight: 20,
-    backgroundColor: '#f6fbf9',
+    backgroundColor: colors.background,
     borderRadius: 10,
     padding: 12,
   },
@@ -167,28 +170,31 @@ const styles = StyleSheet.create({
     marginTop: 24,
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
   },
   btnDisabled: {
-    backgroundColor: '#b0d6cf',
+    backgroundColor: colors.disabledSurface,
+  },
+  disabledText: {
+    color: colors.textOnDisabled,
   },
   btnAddMissingText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
   btnClose: {
     marginTop: 12,
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCloseText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
 });

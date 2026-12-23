@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React, { useState, useEffect } from 'react';
 import {
   Modal,
@@ -23,6 +25,8 @@ interface Props {
 }
 
 export default function EditFoodModal({ visible, item, onSave, onClose }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [icon, setIcon] = useState('');
   const [tags, setTags] = useState('');
@@ -103,7 +107,7 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
             value={name}
             onChangeText={setName}
             placeholder="例: 牛乳"
-            placeholderTextColor="#aaa"
+            placeholderTextColor={colors.placeholder}
             returnKeyType="next"
           />
 
@@ -114,7 +118,7 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
             value={icon}
             onChangeText={setIcon}
             placeholder="例: 🥛"
-            placeholderTextColor="#aaa"
+            placeholderTextColor={colors.placeholder}
             returnKeyType="next"
           />
 
@@ -125,7 +129,7 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
             value={tags}
             onChangeText={setTags}
             placeholder="例: 乳製品, 要冷蔵"
-            placeholderTextColor="#aaa"
+            placeholderTextColor={colors.placeholder}
             returnKeyType="next"
           />
 
@@ -146,7 +150,7 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
                 value={expiryDays}
                 onChangeText={(t) => setExpiryDays(t.replace(/[^0-9]/g, ''))}
                 placeholder="例: 7（買ってきた時に今日+7日を初期値にする）"
-                placeholderTextColor="#aaa"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="number-pad"
               />
             </>
@@ -173,7 +177,7 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
               onPress={handleSave}
               disabled={!name.trim()}
             >
-              <Text style={styles.btnSubmitText}>保存</Text>
+              <Text style={[styles.btnSubmitText, !name.trim() && styles.disabledText]}>保存</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -182,14 +186,14 @@ export default function EditFoodModal({ visible, item, onSave, onClose }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
@@ -198,24 +202,24 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     marginBottom: 4,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginBottom: 6,
     marginTop: 16,
   },
   input: {
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   actions: {
     flexDirection: 'row',
@@ -227,27 +231,30 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCancelText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   btnSubmit: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
   },
   btnSubmitDisabled: {
-    backgroundColor: '#b0d6cf',
+    backgroundColor: colors.disabledSurface,
+  },
+  disabledText: {
+    color: colors.textOnDisabled,
   },
   btnSubmitText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
 });

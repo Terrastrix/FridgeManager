@@ -9,3 +9,13 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('react-native-screens', () => ({
   enableScreens: jest.fn(),
 }));
+
+// ThemeContext is also imported by components rendered without its provider.
+jest.mock('expo-sqlite', () => ({
+  openDatabaseSync: jest.fn(() => ({
+    execSync: jest.fn(),
+    getFirstSync: jest.fn(),
+    getAllSync: jest.fn(() => []),
+    runSync: jest.fn(),
+  })),
+}));

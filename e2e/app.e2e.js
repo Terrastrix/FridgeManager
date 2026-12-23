@@ -557,3 +557,54 @@ describe('設定: 在庫ステータス表示モード', () => {
   //       2段階切替の検証は手動テスト手順書 e2e/manual/settings-screen.md（TC-S-05）参照。
   //       切替ロジック自体は src/__tests__/stockDisplay.test.ts で単体テスト済み。
 });
+
+describe('設定: テーマカラー', () => {
+  beforeAll(async () => {
+    await device.launchApp();
+    await device.setURLBlacklist(FIREBASE_URL_BLACKLIST);
+  });
+
+  beforeEach(async () => {
+    await device.launchApp({ delete: true });
+    await device.setURLBlacklist(FIREBASE_URL_BLACKLIST);
+    await waitFor(element(by.id('btn-add-food'))).toBeVisible().withTimeout(10000);
+    // 設定画面でFirebase Authのタイマーが同期を妨げるため、明示的に表示を待つ。
+    await device.disableSynchronization();
+  });
+
+  afterEach(async () => {
+    await device.enableSynchronization();
+  });
+
+  it('ブラックを選択し、設定を開き直しても選択状態を保持する', async () => {
+    await element(by.id('btn-settings')).tap();
+    await waitFor(element(by.id('theme-preset-black'))).toBeVisible().withTimeout(10000);
+    const black = element(by.id('theme-preset-black'));
+    await black.tap();
+    await expect(black).toBeVisible();
+    await waitFor(black).toHaveLabel('ブラック（選択中）').withTimeout(10000);
+    await element(by.id('btn-back')).tap();
+    await waitFor(element(by.id('btn-settings'))).toBeVisible().withTimeout(10000);
+    await element(by.id('btn-settings')).tap();
+    await waitFor(black).toBeVisible().withTimeout(10000);
+    await waitFor(black).toHaveLabel('ブラック（選択中）').withTimeout(10000);
+    await element(by.id('btn-back')).tap();
+    await waitFor(element(by.id('btn-settings'))).toBeVisible().withTimeout(10000);
+  });
+
+  it('アプリを再起動しても選択したテーマを保持する', async () => {
+    await element(by.id('btn-settings')).tap();
+    await waitFor(element(by.id('theme-preset-black'))).toBeVisible().withTimeout(10000);
+    await element(by.id('theme-preset-black')).tap();
+    await waitFor(element(by.id('theme-preset-black'))).toHaveLabel('ブラック（選択中）').withTimeout(10000);
+    await device.launchApp({ newInstance: true });
+    await device.setURLBlacklist(FIREBASE_URL_BLACKLIST);
+    await device.disableSynchronization();
+    await waitFor(element(by.id('btn-settings'))).toBeVisible().withTimeout(10000);
+    await element(by.id('btn-settings')).tap();
+    await waitFor(element(by.id('theme-preset-black'))).toBeVisible().withTimeout(10000);
+    await waitFor(element(by.id('theme-preset-black'))).toHaveLabel('ブラック（選択中）').withTimeout(10000);
+    await element(by.id('btn-back')).tap();
+    await waitFor(element(by.id('btn-settings'))).toBeVisible().withTimeout(10000);
+  });
+});

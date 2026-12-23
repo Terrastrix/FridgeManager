@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { Recipe } from '../../types/recipe';
@@ -13,6 +15,7 @@ interface Props {
 }
 
 function RecipeCard({ recipe, match, showDeleteButton, onPress, onEdit, onDelete }: Props) {
+  const styles = useThemedStyles(createStyles);
   function handleDeletePress() {
     Alert.alert('削除確認', `「${recipe.name}」を削除しますか？`, [
       { text: 'キャンセル', style: 'cancel' },
@@ -69,16 +72,16 @@ function RecipeCard({ recipe, match, showDeleteButton, onPress, onEdit, onDelete
 
 export default React.memo(RecipeCard);
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: {
     flexDirection: 'row',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
     overflow: 'hidden',
-    shadowColor: '#0d2f28',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
@@ -97,14 +100,14 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     flex: 1,
   },
   iconBtn: {
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 8,
@@ -119,7 +122,7 @@ const styles = StyleSheet.create({
   },
   ingredientCount: {
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   badge: {
     borderRadius: 6,
@@ -127,24 +130,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   badgeCanMake: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   badgeMissing: {
-    backgroundColor: '#fde8e8',
+    backgroundColor: colors.dangerSoft,
   },
   badgeText: {
     fontSize: 12,
     fontWeight: '700',
   },
   badgeTextCanMake: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
   badgeTextMissing: {
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   deleteBtn: {
     width: 52,
-    backgroundColor: '#fde8e8',
+    backgroundColor: colors.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },

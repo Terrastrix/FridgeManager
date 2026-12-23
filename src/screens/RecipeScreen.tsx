@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React, { useState, useCallback, useEffect } from 'react';
 import {
   View,
@@ -36,6 +38,8 @@ let nextFoodId = Date.now();
 type Segment = 'recipes' | 'shopping';
 
 export default function RecipeScreen() {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const recipeRepo = useRecipeRepository();
   const shoppingRepo = useShoppingRepository();
   const foodRepo = useRepository();
@@ -215,7 +219,7 @@ export default function RecipeScreen() {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.root} edges={['top', 'left', 'right']} testID="recipe-screen">
-        <ActivityIndicator style={styles.loader} size="large" color="#0d8f7a" />
+        <ActivityIndicator style={styles.loader} size="large" color={colors.accent} />
       </SafeAreaView>
     );
   }
@@ -337,10 +341,10 @@ export default function RecipeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
   },
   loader: {
     flex: 1,
@@ -352,8 +356,8 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.12)',
-    backgroundColor: '#ffffff',
+    borderBottomColor: colors.borderLight,
+    backgroundColor: colors.surface,
   },
   headerText: {
     flex: 1,
@@ -361,12 +365,12 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     letterSpacing: -0.3,
   },
   headerSub: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginTop: 2,
   },
   segmentRow: {
@@ -374,26 +378,26 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   segment: {
     flex: 1,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 4,
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     alignItems: 'center',
   },
   segmentSelected: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   segmentLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   segmentLabelSelected: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
   toolbar: {
     flexDirection: 'row',
@@ -401,17 +405,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 10,
     paddingTop: 4,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   btnAdd: {
     flex: 1,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
   },
   btnAddText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -420,17 +424,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: '#fde8e8',
+    borderColor: colors.dangerSoft,
     alignItems: 'center',
   },
   btnDeleteActive: {
-    backgroundColor: '#fde8e8',
-    borderColor: '#c73e3e',
+    backgroundColor: colors.dangerSoft,
+    borderColor: colors.danger,
   },
   btnDeleteText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#c73e3e',
+    color: colors.dangerText,
   },
   btnDeleteTextActive: {
     fontWeight: '700',
@@ -442,7 +446,7 @@ const styles = StyleSheet.create({
   emptyText: {
     textAlign: 'center',
     paddingVertical: 48,
-    color: '#5c7a72',
+    color: colors.textMuted,
     fontSize: 14,
   },
 });
