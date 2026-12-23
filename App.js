@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { StatusBar, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ThemeProvider, useTheme } from './src/context/ThemeContext';
+import { isDarkColor } from './src/theme/palette';
 import { AppSettingsProvider } from './src/context/AppSettingsContext';
 import { AuthProvider } from './src/context/AuthContext';
 import { SharingProvider } from './src/context/SharingContext';
@@ -21,6 +23,11 @@ const TABS = [
   { key: 'recipes', label: 'レシピ', icon: '🍳' },
   ...(NOTIFICATIONS_ENABLED ? [{ key: 'history', label: '履歴', icon: '🕑' }] : []),
 ];
+
+function ThemedStatusBar() {
+  const { colors } = useTheme();
+  return <StatusBar barStyle={isDarkColor(colors.surface) ? 'light-content' : 'dark-content'} />;
+}
 
 function AppNavigator() {
   const [showSettings, setShowSettings] = useState(false);
@@ -74,11 +81,14 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AppSettingsProvider>
-        <AuthProvider>
-          <SharingProvider>
-            <AppNavigator />
-          </SharingProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <ThemedStatusBar />
+          <AuthProvider>
+            <SharingProvider>
+              <AppNavigator />
+            </SharingProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </AppSettingsProvider>
     </SafeAreaProvider>
   );

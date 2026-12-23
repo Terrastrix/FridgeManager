@@ -17,8 +17,8 @@ export function AppSettingsProvider({ children }: { children: React.ReactNode })
   const [statusMode, setStatusModeState] = useState<StatusMode>(() => getAppSettings().statusMode);
 
   const setStatusMode = useCallback((mode: StatusMode) => {
+    saveAppSettings({ ...getAppSettings(), statusMode: mode });
     setStatusModeState(mode);
-    saveAppSettings({ statusMode: mode });
   }, []);
 
   return (

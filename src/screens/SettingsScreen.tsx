@@ -1,3 +1,6 @@
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
+import ThemeSettingsSection from '../components/ThemeSettingsSection';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -53,6 +56,8 @@ interface Props {
 }
 
 export default function SettingsScreen({ onBack, authService }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const { user, signInAnon } = useAuth();
   const { ownerUid, isOwner, refresh } = useSharing();
   const { statusMode, setStatusMode } = useAppSettings();
@@ -361,6 +366,8 @@ export default function SettingsScreen({ onBack, authService }: Props) {
           </Text>
         </View>
 
+        <ThemeSettingsSection />
+
         {/* Googleアカウントリンク */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>データ共有</Text>
@@ -395,6 +402,7 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               <Text style={styles.sectionTitle}>通知設定</Text>
               <Switch
                 testID="switch-notifications-enabled"
+                trackColor={{ false: colors.neutralSurface, true: colors.accent }}
                 value={notificationSettings.enabled}
                 onValueChange={handleToggleNotificationsEnabled}
               />
@@ -484,6 +492,7 @@ export default function SettingsScreen({ onBack, authService }: Props) {
                 <Text style={styles.devToggleLabel}>（開発用）プレミアムを有効にする</Text>
                 <Switch
                   testID="dev-toggle-premium"
+                  trackColor={{ false: colors.neutralSurface, true: colors.accent }}
                   value={notificationSettings.isPremium}
                   onValueChange={handleTogglePremiumDev}
                 />
@@ -503,7 +512,7 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               disabled={isGenerating}
             >
               {isGenerating ? (
-                <ActivityIndicator color="#ffffff" />
+                <ActivityIndicator color={colors.textOnAccent} />
               ) : (
                 <Text style={styles.linkBtnText}>招待コードを生成</Text>
               )}
@@ -526,7 +535,7 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               メンバー ({members.length}/{MEMBER_LIMIT - 1}人)
             </Text>
             {isLoadingMembers ? (
-              <ActivityIndicator color="#0d8f7a" />
+              <ActivityIndicator color={colors.accent} />
             ) : members.length === 0 ? (
               <Text style={styles.emptyText}>まだメンバーがいません</Text>
             ) : (
@@ -559,7 +568,7 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               value={inviteInput}
               onChangeText={(t) => setInviteInput(t.toUpperCase())}
               placeholder="6桁のコードを入力"
-              placeholderTextColor="#9ab3ac"
+              placeholderTextColor={colors.placeholder}
               autoCapitalize="characters"
               maxLength={6}
             />
@@ -574,9 +583,9 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               disabled={!inviteInput.trim() || isJoining}
             >
               {isJoining ? (
-                <ActivityIndicator color="#ffffff" />
+                <ActivityIndicator color={colors.textOnMuted} />
               ) : (
-                <Text style={styles.linkBtnText}>参加する</Text>
+                <Text style={[styles.linkBtnText, { color: colors.textOnMuted }]}>参加する</Text>
               )}
             </TouchableOpacity>
           </View>
@@ -598,9 +607,9 @@ export default function SettingsScreen({ onBack, authService }: Props) {
               disabled={isLeaving}
             >
               {isLeaving ? (
-                <ActivityIndicator color="#ffffff" />
+                <ActivityIndicator color={colors.textOnDanger} />
               ) : (
-                <Text style={styles.linkBtnText}>共有を解除</Text>
+                <Text style={[styles.linkBtnText, { color: colors.textOnDanger }]}>共有を解除</Text>
               )}
             </TouchableOpacity>
           </View>
@@ -620,10 +629,10 @@ export default function SettingsScreen({ onBack, authService }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
   },
   header: {
     flexDirection: 'row',
@@ -632,8 +641,8 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.12)',
-    backgroundColor: '#ffffff',
+    borderBottomColor: colors.borderLight,
+    backgroundColor: colors.surface,
     gap: 12,
   },
   backBtn: {
@@ -642,36 +651,36 @@ const styles = StyleSheet.create({
   },
   backText: {
     fontSize: 15,
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '600',
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   scrollContent: {
     padding: 16,
     gap: 12,
   },
   section: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
     gap: 10,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   sectionHint: {
     fontSize: 12,
-    color: '#9ab3ac',
+    color: colors.textMuted,
     lineHeight: 17,
   },
   segmentRow: {
@@ -683,30 +692,30 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
   },
   segmentSelected: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   segmentLabel: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   segmentLabelSelected: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
   linkBtn: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
   },
   joinBtn: {
-    backgroundColor: '#5c7a72',
+    backgroundColor: colors.textMuted,
   },
   leaveBtn: {
-    backgroundColor: '#c73e3e',
+    backgroundColor: colors.danger,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
@@ -715,7 +724,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   linkBtnText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 15,
     fontWeight: '700',
   },
@@ -729,38 +738,38 @@ const styles = StyleSheet.create({
   },
   nameLabel: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   nameValue: {
     marginTop: 2,
     fontSize: 16,
     fontWeight: '700',
-    color: '#1f2d2a',
+    color: colors.textPrimary,
   },
   nameEditText: {
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontSize: 14,
     fontWeight: '700',
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
   linkedCard: {
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
     borderRadius: 10,
     padding: 12,
   },
   linkedText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   linkedSub: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginTop: 2,
   },
   codeCard: {
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
     borderRadius: 10,
     padding: 12,
     alignItems: 'center',
@@ -769,26 +778,26 @@ const styles = StyleSheet.create({
   codeText: {
     fontSize: 28,
     fontWeight: '800',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     letterSpacing: 6,
   },
   codeHint: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     textAlign: 'center',
   },
   codeInput: {
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     letterSpacing: 4,
     textAlign: 'center',
-    backgroundColor: '#f6fbf9',
+    backgroundColor: colors.background,
   },
   memberRow: {
     flexDirection: 'row',
@@ -796,21 +805,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.1)',
+    borderBottomColor: colors.borderSubtle,
   },
   memberUid: {
     fontSize: 13,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     fontFamily: 'monospace',
   },
   removeMemberText: {
     fontSize: 13,
-    color: '#c73e3e',
+    color: colors.dangerText,
     fontWeight: '600',
   },
   emptyText: {
     fontSize: 13,
-    color: '#9ab3ac',
+    color: colors.textMuted,
     textAlign: 'center',
     paddingVertical: 8,
   },
@@ -827,10 +836,10 @@ const styles = StyleSheet.create({
   ruleLabel: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   premiumRuleCard: {
-    backgroundColor: '#f6fbf9',
+    backgroundColor: colors.background,
     borderRadius: 10,
     padding: 10,
     gap: 8,
@@ -844,14 +853,14 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 6,
-    backgroundColor: '#e6f2ee',
+    backgroundColor: colors.accentPanel,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepperBtnText: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   removeRuleBtn: {
     marginLeft: 'auto',
@@ -863,7 +872,7 @@ const styles = StyleSheet.create({
   },
   addLinkText: {
     fontSize: 13,
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '600',
   },
   devToggleRow: {
@@ -874,7 +883,7 @@ const styles = StyleSheet.create({
   },
   devToggleLabel: {
     fontSize: 12,
-    color: '#9ab3ac',
+    color: colors.textMuted,
     flex: 1,
   },
 });

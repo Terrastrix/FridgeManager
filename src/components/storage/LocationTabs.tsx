@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { STORAGE_LOCATIONS, LOCATION_LABELS, StorageLocation } from '../../types/food';
@@ -8,6 +10,7 @@ interface Props {
 }
 
 export default function LocationTabs({ selected, onSelect }: Props) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container} testID="location-tabs">
       {STORAGE_LOCATIONS.map((loc) => {
@@ -31,31 +34,31 @@ export default function LocationTabs({ selected, onSelect }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     gap: 4,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   tab: {
     flex: 1,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 4,
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     alignItems: 'center',
   },
   tabSelected: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   label: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   labelSelected: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
 });

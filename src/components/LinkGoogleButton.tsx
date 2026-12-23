@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React from 'react';
 import { View, TouchableOpacity, Text, ActivityIndicator, StyleSheet } from 'react-native';
 
@@ -11,6 +13,8 @@ interface Props {
 // 「家族と共有する」ボタン。Google 承認後にコード交換・アカウントリンク・クラウド移行が続き
 // 10秒ほどかかることがあるため、処理中は待ち時間の目安を表示する。
 export default function LinkGoogleButton({ isLinking, onPress }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   return (
     <View>
       <TouchableOpacity
@@ -20,7 +24,7 @@ export default function LinkGoogleButton({ isLinking, onPress }: Props) {
         disabled={isLinking}
       >
         {isLinking ? (
-          <ActivityIndicator testID="link-loading" color="#ffffff" />
+          <ActivityIndicator testID="link-loading" color={colors.textOnAccent} />
         ) : (
           <Text style={styles.buttonText}>家族と共有する</Text>
         )}
@@ -34,9 +38,9 @@ export default function LinkGoogleButton({ isLinking, onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   button: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
@@ -45,14 +49,14 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   buttonText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 15,
     fontWeight: '700',
   },
   message: {
     marginTop: 8,
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     lineHeight: 17,
     textAlign: 'center',
   },

@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -32,6 +34,8 @@ export default function DisplayNameModal({
   onCancel,
   cancelLabel = 'キャンセル',
 }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [name, setName] = useState(initialName ?? '');
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -77,7 +81,7 @@ export default function DisplayNameModal({
               setError(null);
             }}
             placeholder="例: はやと"
-            placeholderTextColor="#9ab3ac"
+            placeholderTextColor={colors.placeholder}
             maxLength={DISPLAY_NAME_MAX_LENGTH}
             autoFocus
           />
@@ -102,7 +106,7 @@ export default function DisplayNameModal({
               disabled={isSaving}
             >
               {isSaving ? (
-                <ActivityIndicator color="#ffffff" />
+                <ActivityIndicator color={colors.textOnAccent} />
               ) : (
                 <Text style={styles.saveText}>保存</Text>
               )}
@@ -114,49 +118,49 @@ export default function DisplayNameModal({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'center',
     padding: 24,
   },
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
   },
   lead: {
     fontSize: 14,
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '700',
     marginBottom: 8,
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1f2d2a',
+    color: colors.textPrimary,
   },
   note: {
     marginTop: 8,
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
     lineHeight: 19,
   },
   input: {
     marginTop: 16,
     borderWidth: 1,
-    borderColor: '#b8ddd4',
+    borderColor: colors.borderStrong,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#1f2d2a',
+    color: colors.textPrimary,
   },
   error: {
     marginTop: 6,
     fontSize: 12,
-    color: '#c53d3d',
+    color: colors.dangerText,
   },
   buttons: {
     flexDirection: 'row',
@@ -171,18 +175,18 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     borderWidth: 1,
-    borderColor: '#b8ddd4',
+    borderColor: colors.borderStrong,
   },
   cancelText: {
-    color: '#5c7a72',
+    color: colors.textMuted,
     fontSize: 15,
     fontWeight: '700',
   },
   saveButton: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   saveText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 15,
     fontWeight: '700',
   },

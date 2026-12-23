@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React, { useEffect, useState } from 'react';
 import {
   Modal,
@@ -22,6 +24,7 @@ interface Props {
 }
 
 export default function PurchasedModal({ visible, item, matchedFood, onConfirm, onClose }: Props) {
+  const styles = useThemedStyles(createStyles);
   const [date, setDate] = useState<string | undefined>(undefined);
   const [location, setLocation] = useState<StorageLocation>('fridge');
 
@@ -114,14 +117,14 @@ export default function PurchasedModal({ visible, item, matchedFood, onConfirm, 
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
@@ -130,17 +133,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   subtitle: {
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginTop: 4,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginBottom: 6,
     marginTop: 16,
   },
@@ -153,19 +156,19 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 4,
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     alignItems: 'center',
   },
   locationTabSelected: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
   },
   locationLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   locationLabelSelected: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
   actions: {
     flexDirection: 'row',
@@ -177,24 +180,24 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCancelText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   btnSubmit: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
   },
   btnSubmitText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
 });

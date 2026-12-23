@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import {
@@ -9,6 +11,8 @@ import {
 
 /** 設定画面の「アプリの更新」セクション */
 export default function AppUpdateSection() {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [info] = useState(getCurrentUpdateInfo);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -50,39 +54,39 @@ export default function AppUpdateSection() {
           onPress={handleCheck}
           disabled={isChecking}
         >
-          {isChecking ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.btnText}>更新を確認</Text>}
+          {isChecking ? <ActivityIndicator color={colors.textOnAccent} /> : <Text style={styles.btnText}>更新を確認</Text>}
         </TouchableOpacity>
       )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   section: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
     gap: 10,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   infoText: {
     fontSize: 14,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   hint: {
     fontSize: 12,
-    color: '#9ab3ac',
+    color: colors.textMuted,
   },
   btn: {
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
@@ -91,7 +95,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   btnText: {
-    color: '#ffffff',
+    color: colors.textOnAccent,
     fontSize: 15,
     fontWeight: '700',
   },

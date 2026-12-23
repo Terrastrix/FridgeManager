@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +17,7 @@ interface Props {
 }
 
 export default function BottomTabBar({ tabs, activeKey, onSelect }: Props) {
+  const styles = useThemedStyles(createStyles);
   // 3ボタンナビゲーション端末でシステムナビバーとタブバーが重なり
   // タップがナビバーに吸われるのを防ぐ（edge-to-edge対応）
   const insets = useSafeAreaInsets();
@@ -41,12 +44,12 @@ export default function BottomTabBar({ tabs, activeKey, onSelect }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(13, 143, 122, 0.12)',
+    borderTopColor: colors.borderLight,
     paddingTop: 6,
   },
   tab: {
@@ -61,10 +64,10 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   labelActive: {
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '700',
   },
 });

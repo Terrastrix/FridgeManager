@@ -1,3 +1,5 @@
+import { useThemedStyles } from '../context/ThemeContext';
+import { ThemeColors } from '../types/theme';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -24,6 +26,7 @@ function formatDateTime(d: Date | null): string {
 }
 
 export default function HistoryScreen() {
+  const styles = useThemedStyles(createStyles);
   const { user } = useAuth();
   const { ownerUid } = useSharing();
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
@@ -120,28 +123,28 @@ export default function HistoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#f0f9f5',
+    backgroundColor: colors.accentSoft,
   },
   header: {
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.12)',
-    backgroundColor: '#ffffff',
+    borderBottomColor: colors.borderLight,
+    backgroundColor: colors.surface,
   },
   headerTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     letterSpacing: -0.3,
   },
   headerSub: {
     fontSize: 12,
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginTop: 2,
   },
   guide: {
@@ -150,7 +153,7 @@ const styles = StyleSheet.create({
   },
   guideText: {
     fontSize: 14,
-    color: '#5c7a72',
+    color: colors.textMuted,
     lineHeight: 22,
     textAlign: 'center',
   },
@@ -159,12 +162,12 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     marginBottom: 10,
     padding: 14,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.15)',
+    borderColor: colors.border,
   },
   cardHead: {
     flexDirection: 'row',
@@ -175,30 +178,30 @@ const styles = StyleSheet.create({
   cardWho: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   cardTime: {
     fontSize: 12,
-    color: '#9ab3ac',
+    color: colors.textMuted,
   },
   cardSummary: {
     fontSize: 13,
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '600',
   },
   emptyText: {
     textAlign: 'center',
     paddingVertical: 48,
-    color: '#5c7a72',
+    color: colors.textMuted,
     fontSize: 14,
   },
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
@@ -208,11 +211,11 @@ const styles = StyleSheet.create({
   detailTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   detailTime: {
     fontSize: 12,
-    color: '#9ab3ac',
+    color: colors.textMuted,
     marginTop: 4,
     marginBottom: 12,
   },
@@ -222,16 +225,16 @@ const styles = StyleSheet.create({
   changeRow: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(13, 143, 122, 0.1)',
+    borderBottomColor: colors.borderSubtle,
   },
   changeName: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   changeArrow: {
     fontSize: 13,
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginTop: 2,
   },
   btnClose: {
@@ -239,12 +242,12 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCloseText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
 });

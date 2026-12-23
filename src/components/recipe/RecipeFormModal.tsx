@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React, { useEffect, useState } from 'react';
 import {
   Modal,
@@ -33,6 +35,8 @@ const EMPTY_ROW: IngredientRow = { name: '', quantity: '' };
 const MAX_SUGGESTIONS = 6;
 
 export default function RecipeFormModal({ visible, recipe, foodItems, onSave, onClose }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [rows, setRows] = useState<IngredientRow[]>([EMPTY_ROW]);
   const [memo, setMemo] = useState('');
@@ -116,7 +120,7 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
               value={name}
               onChangeText={setName}
               placeholder="例: トマトパスタ"
-              placeholderTextColor="#aaa"
+              placeholderTextColor={colors.placeholder}
             />
 
             <Text style={styles.fieldLabel}>材料</Text>
@@ -131,7 +135,7 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
                     onChangeText={(t) => updateRow(index, { name: t })}
                     onFocus={() => setFocusedRow(index)}
                     placeholder="材料名"
-                    placeholderTextColor="#aaa"
+                    placeholderTextColor={colors.placeholder}
                   />
                   <TextInput
                     testID={`recipe-form-ingredient-qty-${index}`}
@@ -140,7 +144,7 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
                     onChangeText={(t) => updateRow(index, { quantity: t })}
                     onFocus={() => setFocusedRow(null)}
                     placeholder="分量"
-                    placeholderTextColor="#aaa"
+                    placeholderTextColor={colors.placeholder}
                   />
                   <TouchableOpacity
                     testID={`recipe-form-remove-ingredient-${index}`}
@@ -187,7 +191,7 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
               value={memo}
               onChangeText={setMemo}
               placeholder="作り方のポイントなど"
-              placeholderTextColor="#aaa"
+              placeholderTextColor={colors.placeholder}
               multiline
             />
 
@@ -205,7 +209,7 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
                 onPress={handleSave}
                 disabled={!canSave}
               >
-                <Text style={styles.btnSubmitText}>{recipe ? '保存' : '追加'}</Text>
+                <Text style={[styles.btnSubmitText, !canSave && styles.disabledText]}>{recipe ? '保存' : '追加'}</Text>
               </TouchableOpacity>
             </View>
           </ScrollView>
@@ -215,17 +219,17 @@ export default function RecipeFormModal({ visible, recipe, foodItems, onSave, on
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheetWrap: {
     maxHeight: '85%',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
@@ -236,24 +240,24 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     marginBottom: 8,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginBottom: 6,
     marginTop: 16,
   },
   input: {
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   ingredientRow: {
     flexDirection: 'row',
@@ -271,24 +275,24 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#fde8e8',
+    backgroundColor: colors.dangerSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
   removeRowText: {
     fontSize: 14,
-    color: '#c73e3e',
+    color: colors.dangerText,
     fontWeight: '700',
   },
   addRowText: {
     fontSize: 13,
-    color: '#0d8f7a',
+    color: colors.accentText,
     fontWeight: '600',
     paddingVertical: 6,
   },
   suggestHint: {
     fontSize: 11,
-    color: '#9ab3ac',
+    color: colors.textMuted,
     marginBottom: 8,
   },
   suggestionRow: {
@@ -298,17 +302,17 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   suggestionChip: {
-    backgroundColor: '#eef6f3',
+    backgroundColor: colors.accentSubtle,
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.25)',
+    borderColor: colors.borderMedium,
   },
   suggestionText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#0d8f7a',
+    color: colors.accentText,
   },
   memoInput: {
     minHeight: 72,
@@ -324,27 +328,30 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCancelText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   btnSubmit: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
   },
   btnSubmitDisabled: {
-    backgroundColor: '#b0d6cf',
+    backgroundColor: colors.disabledSurface,
+  },
+  disabledText: {
+    color: colors.textOnDisabled,
   },
   btnSubmitText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
 });

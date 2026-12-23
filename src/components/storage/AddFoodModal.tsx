@@ -1,3 +1,5 @@
+import { useTheme, useThemedStyles } from '../../context/ThemeContext';
+import { ThemeColors } from '../../types/theme';
 import React, { useState } from 'react';
 import {
   Modal,
@@ -22,6 +24,8 @@ interface Props {
 }
 
 export default function AddFoodModal({ visible, location, onAdd, onClose }: Props) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [stockLevel, setStockLevel] = useState<StockLevel>(2);
   const [date, setDate] = useState<string | undefined>(undefined);
@@ -84,7 +88,7 @@ export default function AddFoodModal({ visible, location, onAdd, onClose }: Prop
             value={name}
             onChangeText={setName}
             placeholder="例: 牛乳"
-            placeholderTextColor="#aaa"
+            placeholderTextColor={colors.placeholder}
             autoFocus
             returnKeyType="done"
             onSubmitEditing={handleAdd}
@@ -107,7 +111,7 @@ export default function AddFoodModal({ visible, location, onAdd, onClose }: Prop
                 value={expiryDays}
                 onChangeText={(t) => setExpiryDays(t.replace(/[^0-9]/g, ''))}
                 placeholder="例: 7（買ってきた時に今日+7日を初期値にする）"
-                placeholderTextColor="#aaa"
+                placeholderTextColor={colors.placeholder}
                 keyboardType="number-pad"
               />
             </>
@@ -134,7 +138,7 @@ export default function AddFoodModal({ visible, location, onAdd, onClose }: Prop
               onPress={handleAdd}
               disabled={!name.trim()}
             >
-              <Text style={styles.btnSubmitText}>追加</Text>
+              <Text style={[styles.btnSubmitText, !name.trim() && styles.disabledText]}>追加</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -143,14 +147,14 @@ export default function AddFoodModal({ visible, location, onAdd, onClose }: Prop
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: colors.scrim,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
@@ -159,24 +163,24 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a2e2a',
+    color: colors.textPrimary,
     marginBottom: 20,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#5c7a72',
+    color: colors.textMuted,
     marginBottom: 6,
     marginTop: 16,
   },
   input: {
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#1a2e2a',
+    color: colors.textPrimary,
   },
   actions: {
     flexDirection: 'row',
@@ -188,27 +192,30 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(13, 143, 122, 0.3)',
+    borderColor: colors.borderInput,
     alignItems: 'center',
   },
   btnCancelText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c7a72',
+    color: colors.textMuted,
   },
   btnSubmit: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#0d8f7a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
   },
   btnSubmitDisabled: {
-    backgroundColor: '#b0d6cf',
+    backgroundColor: colors.disabledSurface,
+  },
+  disabledText: {
+    color: colors.textOnDisabled,
   },
   btnSubmitText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnAccent,
   },
 });
